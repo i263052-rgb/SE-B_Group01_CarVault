@@ -1,0 +1,9 @@
+Created At: 2026-11-27T13:46:07+05:00
+Completed At: 2026-11-27T13:46:21+05:00
+Command exited with code 1.
+
+Command output:
+  File "<string>", line 4
+    cards = re.findall(r'<h3 class=" cv-brand-name\>(.*?)</h3>',
+                      ^
+SyntaxError: '(' was never closed

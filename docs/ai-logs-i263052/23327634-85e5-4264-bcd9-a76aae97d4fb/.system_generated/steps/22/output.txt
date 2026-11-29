@@ -1,0 +1,6 @@
+Created At: 2026-11-27T13:21:21+05:00
+Completed At: 2026-11-27T13:21:25+05:00
+Command exited with code 1.
+
+Command output:
+fatal: unable to access 'https://github.com/i263052-rgb/SE-B_Group01_CarVault.git/': Could not resolve host: github.com
