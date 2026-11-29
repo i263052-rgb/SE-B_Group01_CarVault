@@ -1,3 +1,6 @@
+# Feedback Log - CarVault (Roll No: 26i-3053)
+- Standardized navigation bar across About, Contact, and FAQ pages to match team layout.
+- Added REVIEWS navigation link and verified consistent luxury black/gold theme styling.
 # User Feedback Log — 26i-3051
 ## Session 1 — Paper Prototype Review (26i-3051_session1.jpg)
 - **Feedback:** Requested all vehicle prices strictly in Pakistani Rupees (PKR), unified header/footer across all three pages, and a clear empty state when all saved cars are removed.
