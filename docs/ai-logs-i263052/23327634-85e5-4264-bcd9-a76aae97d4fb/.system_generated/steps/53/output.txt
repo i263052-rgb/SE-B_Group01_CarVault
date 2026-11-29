@@ -1,0 +1,54 @@
+Created At: 2026-11-27T13:38:05+05:00
+Completed At: 2026-11-27T13:38:22+05:00
+Command exited with code 0.
+
+Command output:
+README.md
+.git\hooks
+.git\info
+.git\logs
+.git\objects
+.git\refs
+.git\config
+.git\description
+.git\FETCH_HEAD
+.git\HEAD
+.git\index
+.git\packed-refs
+.git\hooks\applypatch-msg.sample
+.git\hooks\commit-msg.sample
+.git\hooks\fsmonitor-watchman.sample
+.git\hooks\post-update.sample
+.git\hooks\pre-applypatch.sample
+.git\hooks\pre-commit.sample
+.git\hooks\pre-merge-commit.sample
+.git\hooks\pre-push.sample
+.git\hooks\pre-rebase.sample
+.git\hooks\pre-receive.sample
+.git\hooks\prepare-commit-msg.sample
+.git\hooks\push-to-checkout.sample
+.git\hooks\sendemail-validate.sample
+.git\hooks\update.sample
+.git\info\exclude
+.git\logs\refs
+.git\logs\HEAD
+.git\logs\refs\heads
+.git\logs\refs\remotes
+.git\logs\refs\heads\i263052
+.git\logs\refs\heads\main
+.git\logs\refs\remotes\origin
+.git\logs\refs\remotes\origin\HEAD
+.git\logs\refs\remotes\origin\i263052
+.git\objects\info
+.git\objects\pack
+.git\objects\pack\pack-fc9cfb9cfd9af74bedeb2b428458de701b33caaa.idx
+.git\objects\pack\pack-fc9cfb9cfd9af74bedeb2b428458de701b33caaa.pack
+.git\objects\pack\pack-fc9cfb9cfd9af74bedeb2b428458de701b33caaa.rev
+.git\refs\heads
+.git\refs\remotes
+.git\refs\tags
+.git\refs\heads\i263052
+.git\refs\heads\main
+.git\refs\remotes\origin
+.git\refs\remotes\origin\HEAD
+.git\refs\remotes\origin\i263052
