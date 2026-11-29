@@ -68,3 +68,4 @@ All three pages (`about.html`, `contact.html`, and `faq.html`) were aligned to s
 - `SESSION_LOG.md`
 
 - Verified responsive layout and black/gold luxury styling across About, Contact, and FAQ pages.
+- Confirmed REVIEWS navigation link consistency and image asset paths across all pages.
