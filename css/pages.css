@@ -446,7 +446,7 @@
   display: inline-block;
   background-color: var(--gold-soft);
   color: var(--gold);
-  border: 1px solid rgba(234, 179, 8, 0.45);
+  border: 1px solid rgba(194, 158, 73, 0.45);
   border-radius: var(--radius-pill);
   padding: 4px 12px;
   font-size: 0.78rem;

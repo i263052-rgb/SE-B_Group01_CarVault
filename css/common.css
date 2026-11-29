@@ -1,7 +1,7 @@
 /* ==========================================================================
    CAR VAULT — Shared Obsidian Luxury Theme & Layout Styles (css/common.css)
    Theme Colors: Charcoal (#141414), Elevated Surface (#1B1B1B),
-   Gold Accent (#EAB308), Crisp White (#F5F5F5), Muted Grey (#A1A1AA)
+   Muted Gold Accent (#C29E49), Crisp White (#F5F5F5), Muted Grey (#A1A1AA)
    ========================================================================== */
 
 :root {
@@ -16,10 +16,10 @@
   --navy: #141414;
   --navy-dark: #0d0d0d;
   --navy-light: #242424;
-  --gold: #eab308;
-  --gold-hover: #facc15;
-  --gold-deep: #ca8a04;
-  --gold-soft: rgba(234, 179, 8, 0.14);
+  --gold: #c29e49;
+  --gold-hover: #d1af5e;
+  --gold-deep: #9e7e34;
+  --gold-soft: rgba(194, 158, 73, 0.14);
 
   --white: #f5f5f5;
   --pure-white: #ffffff;
@@ -144,7 +144,7 @@ select:focus-visible {
 .btn-primary:hover {
   background-color: var(--gold-hover);
   border-color: var(--gold-hover);
-  box-shadow: 0 6px 20px rgba(234, 179, 8, 0.25);
+  box-shadow: 0 6px 20px rgba(194, 158, 73, 0.22);
 }
 
 .btn-navy {
@@ -327,7 +327,7 @@ select:focus-visible {
 .nav-cta-btn:hover {
   background-color: var(--gold-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(234, 179, 8, 0.28);
+  box-shadow: 0 4px 14px rgba(194, 158, 73, 0.24);
 }
 
 .mobile-controls {
@@ -367,7 +367,7 @@ select:focus-visible {
 .car-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(234, 179, 8, 0.65);
+  border-color: rgba(194, 158, 73, 0.6);
 }
 
 .car-card-link {
@@ -400,7 +400,7 @@ select:focus-visible {
   left: 12px;
   background-color: rgba(17, 17, 17, 0.88);
   color: var(--gold);
-  border: 1px solid rgba(234, 179, 8, 0.55);
+  border: 1px solid rgba(194, 158, 73, 0.55);
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   font-size: 0.7rem;
