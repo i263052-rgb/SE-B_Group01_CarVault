@@ -174,6 +174,7 @@ function renderHeader() {
           <li><a href="${PATH_PREFIX}pages/about.html" title="Teammate page (coming when merged)">ABOUT</a></li>
           <li><a href="${PATH_PREFIX}pages/contact.html" title="Teammate page (coming when merged)">CONTACT</a></li>
           <li><a href="${PATH_PREFIX}pages/compare-cars.html" title="Teammate page (coming when merged)">COMPARE</a></li>
+          <li><a href="${PATH_PREFIX}pages/reviews.html" class="${CURRENT_PAGE === "reviews" ? "active" : ""}" title="Teammate page (coming when merged)">REVIEWS</a></li>
           <li><a href="${PATH_PREFIX}pages/finance.html" title="Teammate page (coming when merged)">FINANCE</a></li>
           <li>
             <button type="button" id="navTestDriveBtn" class="nav-action-link">TEST DRIVE</button>
