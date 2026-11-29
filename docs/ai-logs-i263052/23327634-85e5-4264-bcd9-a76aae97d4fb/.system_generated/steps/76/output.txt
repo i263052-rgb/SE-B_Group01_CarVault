@@ -1,0 +1,13 @@
+Created At: 2026-11-27T13:44:48+05:00
+Completed At: 2026-11-27T13:44:52+05:00
+Command exited with code 0.
+
+Command output:
+FOUND: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+FOUND: C:\Program Files\Google\Chrome\Application\chrome.exe
+
+Source                               
+------                               
+C:\Program Files\Python314\python.exe
+
+
