@@ -5,7 +5,10 @@
           with gold accents (#eab308) and pure white (#ffffff)
           studio car image containers.
    ============================================================ */
-
+/* Utility class to hide modal & feedback alerts until triggered */
+.hidden {
+  display: none !important;
+}
 /* ── 1. DESIGN TOKENS ───────────────────────────────────────── */
 :root {
   /* Topbar / Header */
