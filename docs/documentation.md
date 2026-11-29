@@ -1,3 +1,11 @@
+# CarVault Module Documentation — 26i-3051
+- **Author:** 26i-3051
+- **Branch:** i263051
+- **Pages Implemented:**
+  1. pages/offers.html (css/offers-theme.css, js/offers.js) — Promotional deals, limited-time vehicle discounts, and PKR pricing.
+  2. pages/reviews.html (css/reviews-theme.css, js/reviews.js) — Verified buyer ratings, star filters, and customer testimonials.
+  3. pages/saved-cars.html (css/saved-cars-theme.css, js/saved-cars.js) — Wishlist management using localStorage (carvault_saved_cars), PKR pricing, vehicle details modal, and empty-state handling.
+
 # CARVAULT --- Code Explanation & Documentation (26I-3052)
 
 This guide explains my three pages in simple English so I can
@@ -70,3 +78,4 @@ brand collection and discovering new arrivals.
 **Note:** This document is a presentation-friendly overview. Exact
 JavaScript function names and detailed quiz logic should be checked
 against the final source code before using those details in a viva.
+
