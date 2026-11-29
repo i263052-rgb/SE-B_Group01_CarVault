@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Test Drive | CarVault Luxury Showroom</title>
+  <meta
+    name="description"
+    content="Reserve a private concierge test drive for flagship CarVault vehicles with flexible scheduling, booking review, and instant confirmation."
+  />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <!-- Shared CarVault Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <!-- Page 6: Book a Test Drive Styles -->
+  <style>
+    /* Step Progress Bar */
+    .cv-stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .cv-step-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.95rem 1.15rem;
+      background-color: var(--cv-bg-surface);
+      border: 1px solid var(--cv-border);
+      border-radius: var(--cv-radius-sm);
+      transition: border-color var(--cv-transition), background-color var(--cv-transition);
+    }
+
+    .cv-step-item.is-active {
+      border-color: rgba(243, 200, 82, 0.55);
+      background-color: rgba(243, 200, 82, 0.08);
+    }
+
+    .cv-step-item.is-completed {
+      border-color: rgba(70, 196, 134, 0.45);
+      background-color: rgba(70, 196, 134, 0.07);
+    }
+
+    .cv-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1px solid var(--cv-border-strong);
+      background-color: var(--cv-bg-elevated);
+      color: var(--cv-text-secondary);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .cv-step-item.is-active .cv-step-num {
+      border-color: var(--cv-accent);
+      background-color: var(--cv-accent);
+      color: #131417;
+    }
+
+    .cv-step-item.is-completed .cv-step-num {
+      border-color: var(--cv-success);
+      background-color: rgba(70, 196, 134, 0.18);
+      color: var(--cv-success);
+    }
+
+    .cv-step-meta {
+      min-width: 0;
+    }
+
+    .cv-step-kicker {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cv-text-muted);
+    }
+
+    .cv-step-item.is-active .cv-step-kicker {
+      color: var(--cv-accent-muted);
+    }
+
+    .cv-step-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cv-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Workspace Layout */
+    .cv-booking-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .cv-booking-panel,
+    .cv-preview-panel,
+    .cv-bookings-panel {
+      background-color: var(--cv-bg-surface);
+      border: 1px solid var(--cv-border);
+      border-radius: var(--cv-radius-sm);
+      padding: 2rem;
+    }
+
+    .cv-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--cv-border);
+    }
+
+    .cv-panel-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--cv-text-primary);
+      margin: 0;
+    }
+
+    .cv-panel-subtitle {
+      font-size: 0.84rem;
+      color: var(--cv-text-secondary);
+      margin: 0.25rem 0 0;
+    }
+
+    /* Form Controls */
+    .cv-form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .cv-form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .cv-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .cv-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .cv-field-label {
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cv-accent-muted);
+    }
+
+    .cv-required-mark {
+      color: var(--cv-accent);
+      margin-left: 0.15rem;
+    }
+
+    .cv-field-meta {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--cv-text-muted);
+    }
+
+    .cv-select,
+    .cv-input,
+    .cv-textarea {
+      width: 100%;
+      background-color: var(--cv-bg-elevated);
+      border: 1px solid var(--cv-border-strong);
+      border-radius: var(--cv-radius-sm);
+      color: var(--cv-text-primary);
+      font-family: var(--cv-font-sans);
+      font-size: 0.94rem;
+      font-weight: 500;
+      padding: 0.8rem 1rem;
+      transition: border-color var(--cv-transition), background-color var(--cv-transition), box-shadow var(--cv-transition);
+    }
+
+    .cv-select {
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--cv-accent) 50%),
+        linear-gradient(135deg, var(--cv-accent) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    .cv-select option {
+      background-color: #191b20;
+      color: #f7f8fa;
+    }
+
+    .cv-input[type="date"] {
+      color-scheme: dark;
+    }
+
+    .cv-textarea {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.5;
+    }
+
+    .cv-select:hover,
+    .cv-input:hover,
+    .cv-textarea:hover {
+      border-color: rgba(243, 200, 82, 0.5);
+    }
+
+    .cv-select.is-invalid,
+    .cv-input.is-invalid,
+    .cv-textarea.is-invalid {
+      border-color: var(--cv-danger);
+      box-shadow: 0 0 0 1px rgba(239, 100, 97, 0.35);
+    }
+
+    .cv-field-hint {
+      font-size: 0.78rem;
+      color: var(--cv-text-muted);
+      margin: 0;
+    }
+
+    .cv-field-error {
+      display: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #ff9c9a;
+      margin: 0;
+    }
+
+    .cv-field-error.is-visible {
+      display: block;
+    }
+
+    .cv-validation-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--cv-radius-sm);
+      border: 1px solid rgba(239, 100, 97, 0.45);
+      background-color: rgba(239, 100, 97, 0.1);
+      color: #ffd3d2;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .cv-validation-banner.is-visible {
+      display: flex;
+    }
+
+    .cv-slot-legend {
+      display: none;
+      font-size: 0.77rem;
+      color: var(--cv-accent);
+      margin: 0.15rem 0 0;
+    }
+
+    .cv-slot-legend.is-visible {
+      display: block;
+    }
+
+    .cv-form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.35rem;
+    }
+
+    .cv-btn-primary-lg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      flex: 1 1 220px;
+      background-color: var(--cv-accent);
+      color: #131417;
+      border: 1px solid var(--cv-accent);
+      border-radius: var(--cv-radius-sm);
+      padding: 0.85rem 1.5rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--cv-transition), transform var(--cv-transition);
+    }
+
+    .cv-btn-primary-lg:hover {
+      background-color: var(--cv-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* State Views (Form / Review / Confirmation) */
+    .is-hidden,
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Review Step */
+    .cv-review-banner {
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.5rem;
+      background-color: rgba(243, 200, 82, 0.08);
+      border: 1px solid rgba(243, 200, 82, 0.32);
+      border-radius: var(--cv-radius-sm);
+      font-size: 0.85rem;
+      color: var(--cv-text-secondary);
+    }
+
+    .cv-review-vehicle {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      margin-bottom: 1.35rem;
+      background-color: rgba(19, 20, 23, 0.55);
+      border: 1px solid var(--cv-border);
+      border-radius: var(--cv-radius-sm);
+    }
+
+    .cv-review-thumb {
+      width: 112px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: var(--cv-radius-sm);
+      border: 1px solid var(--cv-border);
+      flex-shrink: 0;
+    }
+
+    .cv-review-car-brand {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cv-accent-muted);
+      margin-bottom: 0.18rem;
+    }
+
+    .cv-review-car-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--cv-text-primary);
+      margin: 0 0 0.2rem;
+    }
+
+    .cv-review-car-meta {
+      font-size: 0.8rem;
+      color: var(--cv-text-secondary);
+      margin: 0;
+    }
+
+    .cv-summary-dl {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 0 0 1.5rem;
+    }
+
+    .cv-summary-cell {
+      padding: 0.95rem 1.05rem;
+      background-color: rgba(19, 20, 23, 0.55);
+      border: 1px solid var(--cv-border);
+      border-radius: var(--cv-radius-sm);
+    }
+
+    .cv-summary-cell.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .cv-summary-cell dt {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cv-text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .cv-summary-cell dd {
+      margin: 0;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--cv-text-primary);
+      word-break: break-word;
+    }
+
+    /* Confirmation Step */
+    .cv-confirm-hero {
+      padding: 1.45rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(145deg, rgba(70, 196, 134, 0.14) 0%, rgba(25, 27, 32, 0.92) 72%);
+      border: 1px solid rgba(70, 196, 134, 0.42);
+      border-radius: var(--cv-radius-sm);
+    }
+
+    .cv-confirm-badge {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cv-success);
+      background-color: rgba(70, 196, 134, 0.14);
+      border: 1px solid rgba(70, 196, 134, 0.42);
+      border-radius: var(--cv-radius-sm);
+      padding: 0.22rem 0.6rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .cv-confirm-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--cv-text-primary);
+      margin: 0 0 0.4rem;
+    }
+
+    .cv-confirm-copy {
+      font-size: 0.88rem;
+      color: var(--cv-text-secondary);
+      margin: 0;
+    }
+
+    .cv-ref-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.35rem;
+      background-color: rgba(243, 200, 82, 0.08);
+      border: 1px solid rgba(243, 200, 82, 0.34);
+      border-radius: var(--cv-radius-sm);
+    }
+
+    .cv-ref-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cv-accent-muted);
+    }
+
+    .cv-ref-code {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--cv-accent);
+    }
+
+    /* Right Column: Selected Vehicle Preview & Concierge Standards */
+    .cv-preview-panel {
+      position: sticky;
+      top: 5.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .cv-preview-empty {
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      background-color: rgba(19, 20, 23, 0.52);
+      border: 1px dashed var(--cv-border-strong);
+      border-radius: var(--cv-radius-sm);
+    }
+
+    .cv-preview-empty-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cv-text-primary);
+      margin: 0 0 0.4rem;
+    }
+
+    .cv-preview-empty-copy {
+      font-size: 0.84rem;
+      color: var(--cv-text-secondary);
+      margin: 0;
+    }
+
+    .cv-preview-card.is-hidden {
+      display: none;
+    }
+
+    .cv-preview-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--cv-radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--cv-border);
+      background-color: var(--cv-bg-elevated);
+      margin-bottom: 1rem;
+    }
+
+    .cv-preview-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cv-status-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: var(--cv-radius-sm);
+      background-color: rgba(19, 20, 23, 0.86);
+      border: 1px solid rgba(243, 200, 82, 0.45);
+      color: var(--cv-accent);
+    }
+
+    .cv-preview-brand {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cv-accent-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .cv-preview-name {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--cv-text-primary);
+      margin: 0 0 0.35rem;
+    }
+
+    .cv-preview-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cv-accent);
+      margin: 0 0 0.55rem;
+    }
+
+    .cv-preview-specs {
+      font-size: 0.82rem;
+      color: var(--cv-text-secondary);
+      margin: 0 0 0.75rem;
+    }
+
+    .cv-arrival-note {
+      display: none;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 0.85rem;
+      border-radius: var(--cv-radius-sm);
+      border: 1px solid rgba(243, 200, 82, 0.35);
+      background-color: rgba(243, 200, 82, 0.08);
+      font-size: 0.79rem;
+      color: var(--cv-text-secondary);
+    }
+
+    .cv-arrival-note.is-visible {
+      display: block;
+    }
+
+    .cv-preview-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--cv-border);
+    }
+
+    .cv-concierge-box {
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--cv-border);
+    }
+
+    .cv-concierge-heading {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cv-accent-muted);
+      margin: 0 0 0.65rem;
+    }
+
+    .cv-concierge-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--cv-text-secondary);
+    }
+
+    .cv-concierge-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .cv-concierge-dot {
+      color: var(--cv-accent);
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    /* Saved / Scheduled Test Drives List */
+    .cv-bookings-panel {
+      margin-top: 2rem;
+    }
+
+    .cv-bookings-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cv-bookings-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--cv-radius-sm);
+      background-color: rgba(243, 200, 82, 0.12);
+      border: 1px solid rgba(243, 200, 82, 0.35);
+      color: var(--cv-accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .cv-bookings-empty {
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--cv-text-secondary);
+      font-size: 0.88rem;
+      background-color: rgba(19, 20, 23, 0.45);
+      border: 1px dashed var(--cv-border-strong);
+      border-radius: var(--cv-radius-sm);
+    }
+
+    .cv-bookings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .cv-booking-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.2rem;
+      background-color: rgba(19, 20, 23, 0.58);
+      border: 1px solid var(--cv-border);
+      border-radius: var(--cv-radius-sm);
+    }
+
+    .cv-booking-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .cv-booking-ref {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cv-accent);
+    }
+
+    .cv-booking-car {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--cv-text-primary);
+      margin: 0.15rem 0 0;
+    }
+
+    .cv-booking-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem 0.85rem;
+      font-size: 0.81rem;
+      color: var(--cv-text-secondary);
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--cv-border);
+    }
+
+    .cv-booking-meta strong {
+      display: block;
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cv-text-muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .cv-btn-danger-ghost {
+      background: transparent;
+      border: 1px solid rgba(239, 100, 97, 0.42);
+      border-radius: var(--cv-radius-sm);
+      color: #ff9c9a;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 0.38rem 0.7rem;
+      cursor: pointer;
+      transition: background-color var(--cv-transition), border-color var(--cv-transition);
+    }
+
+    .cv-btn-danger-ghost:hover {
+      background-color: rgba(239, 100, 97, 0.14);
+      border-color: var(--cv-danger);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 991.98px) {
+      .cv-booking-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cv-preview-panel {
+        position: static;
+      }
+
+      .cv-bookings-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .cv-stepper {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+
+      .cv-booking-panel,
+      .cv-preview-panel,
+      .cv-bookings-panel {
+        padding: 1.35rem;
+      }
+
+      .cv-form-row-2,
+      .cv-summary-dl,
+      .cv-booking-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .cv-review-vehicle {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cv-review-thumb {
+        width: 100%;
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body class="cv-body">
+  <a class="cv-skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Announcement Bar -->
+  <div class="cv-topbar">
+    Private Luxury Showroom &middot; Curated Bespoke Inventory &middot; Nationwide Concierge Delivery
+  </div>
+
+  <!-- Shared Header & Navigation -->
+  <header class="cv-header">
+    <nav class="navbar navbar-expand-xl cv-navbar" aria-label="Primary navigation">
+      <div class="container">
+        <a class="cv-brand-logo" href="index.html">
+          CarVault <span class="cv-brand-star" aria-hidden="true">&#9733;</span>
+        </a>
+
+        <button
+          class="navbar-toggler cv-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#cvPrimaryNav"
+          aria-controls="cvPrimaryNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse cv-nav-collapse" id="cvPrimaryNav">
+          <ul class="cv-nav-list ms-xl-auto me-xl-3">
+            <li><a class="cv-nav-link" href="index.html">Home</a></li>
+            <li><a class="cv-nav-link" href="porsche.html?brand=porsche">Brands</a></li>
+            <li><a class="cv-nav-link" href="arrivals.html">New Arrivals</a></li>
+            <li><a class="cv-nav-link" href="matcher.html">Car Matcher</a></li>
+            <li><a class="cv-nav-link" href="compare.html">Compare</a></li>
+            <li><a class="cv-nav-link" href="finance.html">Finance</a></li>
+            <li>
+              <a class="cv-nav-link" href="saved.html">
+                Saved <span class="cv-saved-count is-empty" data-saved-count>0</span>
+              </a>
+            </li>
+          </ul>
+          <a class="cv-cta-btn" href="test-drive.html" aria-current="page">Book a Test Drive</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Page Hero -->
+    <section class="cv-page-hero">
+      <div class="container">
+        <span class="cv-eyebrow">Private Concierge Appointment</span>
+        <h1 class="cv-hero-title">Book a Test Drive</h1>
+        <p class="cv-subtitle">
+          Schedule a bespoke, accompanied showroom drive in your chosen CarVault flagship with transparent review before confirmation.
+        </p>
+      </div>
+    </section>
+
+    <!-- Booking Workspace -->
+    <section class="cv-section-block" aria-labelledby="bookingSectionHeading">
+      <div class="container">
+        <h2 id="bookingSectionHeading" class="visually-hidden">Test Drive Reservation Flow</h2>
+
+        <!-- 3-Step Booking Indicator -->
+        <ol class="cv-stepper" aria-label="Booking progress">
+          <li class="cv-step-item is-active" data-step-indicator="form">
+            <span class="cv-step-num" aria-hidden="true">1</span>
+            <div class="cv-step-meta">
+              <span class="cv-step-kicker">Step 01</span>
+              <span class="cv-step-label">Appointment Details</span>
+            </div>
+          </li>
+          <li class="cv-step-item" data-step-indicator="review">
+            <span class="cv-step-num" aria-hidden="true">2</span>
+            <div class="cv-step-meta">
+              <span class="cv-step-kicker">Step 02</span>
+              <span class="cv-step-label">Review &amp; Verify</span>
+            </div>
+          </li>
+          <li class="cv-step-item" data-step-indicator="confirm">
+            <span class="cv-step-num" aria-hidden="true">3</span>
+            <div class="cv-step-meta">
+              <span class="cv-step-kicker">Step 03</span>
+              <span class="cv-step-label">Booking Confirmed</span>
+            </div>
+          </li>
+        </ol>
+
+        <div class="cv-booking-layout">
+          <!-- Left Column: Form / Review / Confirmation -->
+          <div class="cv-booking-panel">
+            <!-- Stage 1: Booking Form -->
+            <div id="bookingFormStage" class="cv-stage-view">
+              <div class="cv-panel-header">
+                <div>
+                  <h2 id="bookingFormHeading" class="cv-panel-title" tabindex="-1">Reservation Details</h2>
+                  <p class="cv-panel-subtitle">
+                    Select a vehicle, enter your contact details, and choose a future appointment date and time.
+                  </p>
+                </div>
+              </div>
+
+              <form id="testDriveForm" class="cv-form-stack" novalidate>
+                <!-- Global Error Summary Banner -->
+                <div
+                  id="bookingErrorBanner"
+                  class="cv-validation-banner"
+                  role="alert"
+                  aria-live="polite"
+                >
+                  <span id="bookingErrorText"></span>
+                </div>
+
+                <!-- Vehicle Selection -->
+                <div class="cv-field-group">
+                  <div class="cv-label-row">
+                    <label class="cv-field-label" for="vehicleSelect">
+                      Select Vehicle <span class="cv-required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <span class="cv-field-meta" id="vehicleSelectMeta">Showroom Fleet</span>
+                  </div>
+                  <select
+                    id="vehicleSelect"
+                    name="vehicleId"
+                    class="cv-select"
+                    required
+                    aria-required="true"
+                    aria-describedby="vehicleSelectHint vehicleSelectError"
+                  >
+                    <option value="">Choose a vehicle from CarVault...</option>
+                  </select>
+                  <p id="vehicleSelectHint" class="cv-field-hint">
+                    Choose any flagship model from our curated inventory.
+                  </p>
+                  <p id="vehicleSelectError" class="cv-field-error" role="alert"></p>
+                </div>
+
+                <!-- Customer Name -->
+                <div class="cv-field-group">
+                  <div class="cv-label-row">
+                    <label class="cv-field-label" for="customerName">
+                      Full Name <span class="cv-required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <span class="cv-field-meta">Driver / Client</span>
+                  </div>
+                  <input
+                    id="customerName"
+                    name="customerName"
+                    type="text"
+                    class="cv-input"
+                    autocomplete="name"
+                    placeholder="e.g. Hamza Tariq"
+                    required
+                    aria-required="true"
+                    aria-describedby="customerNameHint customerNameError"
+                  />
+                  <p id="customerNameHint" class="cv-field-hint">
+                    Enter your full name as shown on your driver's license.
+                  </p>
+                  <p id="customerNameError" class="cv-field-error" role="alert"></p>
+                </div>
+
+                <!-- Email & Phone -->
+                <div class="cv-form-row-2">
+                  <div class="cv-field-group">
+                    <div class="cv-label-row">
+                      <label class="cv-field-label" for="customerEmail">
+                        Email Address <span class="cv-required-mark" aria-hidden="true">*</span>
+                      </label>
+                    </div>
+                    <input
+                      id="customerEmail"
+                      name="customerEmail"
+                      type="email"
+                      class="cv-input"
+                      autocomplete="email"
+                      inputmode="email"
+                      placeholder="e.g. client@example.com"
+                      required
+                      aria-required="true"
+                      aria-describedby="customerEmailHint customerEmailError"
+                    />
+                    <p id="customerEmailHint" class="cv-field-hint">
+                      Used for your itinerary and duplicate reservation checks.
+                    </p>
+                    <p id="customerEmailError" class="cv-field-error" role="alert"></p>
+                  </div>
+
+                  <div class="cv-field-group">
+                    <div class="cv-label-row">
+                      <label class="cv-field-label" for="customerPhone">
+                        Phone Number <span class="cv-required-mark" aria-hidden="true">*</span>
+                      </label>
+                    </div>
+                    <input
+                      id="customerPhone"
+                      name="customerPhone"
+                      type="tel"
+                      class="cv-input"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      placeholder="e.g. +92 300 1234567"
+                      required
+                      aria-required="true"
+                      aria-describedby="customerPhoneHint customerPhoneError"
+                    />
+                    <p id="customerPhoneHint" class="cv-field-hint">
+                      Include 10&ndash;15 digits (spaces, hyphens, or + allowed).
+                    </p>
+                    <p id="customerPhoneError" class="cv-field-error" role="alert"></p>
+                  </div>
+                </div>
+
+                <!-- Preferred Date & Time -->
+                <div class="cv-form-row-2">
+                  <div class="cv-field-group">
+                    <div class="cv-label-row">
+                      <label class="cv-field-label" for="preferredDate">
+                        Preferred Date <span class="cv-required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <span class="cv-field-meta" id="preferredDateMeta">Future date</span>
+                    </div>
+                    <input
+                      id="preferredDate"
+                      name="preferredDate"
+                      type="date"
+                      class="cv-input"
+                      required
+                      aria-required="true"
+                      aria-describedby="preferredDateHint preferredDateError"
+                    />
+                    <p id="preferredDateHint" class="cv-field-hint">
+                      Appointments must be scheduled for tomorrow or a future date.
+                    </p>
+                    <p id="preferredDateError" class="cv-field-error" role="alert"></p>
+                  </div>
+
+                  <div class="cv-field-group">
+                    <div class="cv-label-row">
+                      <label class="cv-field-label" for="preferredTime">
+                        Preferred Time <span class="cv-required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <span class="cv-field-meta">Showroom Hours</span>
+                    </div>
+                    <select
+                      id="preferredTime"
+                      name="preferredTime"
+                      class="cv-select"
+                      required
+                      aria-required="true"
+                      aria-describedby="preferredTimeHint preferredTimeError"
+                    >
+                      <option value="">Select a time slot...</option>
+                      <option value="10:00">10:00 AM</option>
+                      <option value="11:30">11:30 AM</option>
+                      <option value="13:00">01:00 PM</option>
+                      <option value="14:30">02:30 PM</option>
+                      <option value="16:00">04:00 PM</option>
+                      <option value="17:30">05:30 PM</option>
+                    </select>
+                    <p id="preferredTimeHint" class="cv-field-hint">
+                      Each 60-minute slot is reserved exclusively for one guest.
+                    </p>
+                    <p id="slotAvailabilityNote" class="cv-slot-legend" aria-live="polite"></p>
+                    <p id="preferredTimeError" class="cv-field-error" role="alert"></p>
+                  </div>
+                </div>
+
+                <!-- Optional Preferences -->
+                <div class="cv-field-group">
+                  <div class="cv-label-row">
+                    <label class="cv-field-label" for="conciergeNotes">Concierge Preferences</label>
+                    <span class="cv-field-meta">Optional</span>
+                  </div>
+                  <textarea
+                    id="conciergeNotes"
+                    name="conciergeNotes"
+                    class="cv-textarea"
+                    maxlength="300"
+                    placeholder="Optional: Mention highway vs. city route preference, chauffeur-driven experience, or specific questions."
+                    aria-describedby="conciergeNotesHint"
+                  ></textarea>
+                  <p id="conciergeNotesHint" class="cv-field-hint">
+                    Up to 300 characters. Shared with your showroom specialist.
+                  </p>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="cv-form-actions">
+                  <button type="submit" id="reviewBookingBtn" class="cv-btn-primary-lg">
+                    Review Booking
+                  </button>
+                  <button type="button" id="resetFormBtn" class="cv-btn-outline">
+                    Clear Form
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Stage 2: Review Step Before Confirmation -->
+            <div id="bookingReviewStage" class="cv-stage-view is-hidden" aria-live="polite">
+              <div class="cv-panel-header">
+                <div>
+                  <h2 id="bookingReviewHeading" class="cv-panel-title" tabindex="-1">Review Your Test Drive</h2>
+                  <p class="cv-panel-subtitle">
+                    Verify your selected vehicle, contact information, and appointment slot before confirming.
+                  </p>
+                </div>
+              </div>
+
+              <div class="cv-review-banner">
+                Please double-check every detail below. No reservation is finalized until you click <strong>Confirm Test Drive</strong>.
+              </div>
+
+              <div
+                id="reviewErrorBanner"
+                class="cv-validation-banner mb-3"
+                role="alert"
+                aria-live="polite"
+              >
+                <span id="reviewErrorText"></span>
+              </div>
+
+              <div class="cv-review-vehicle">
+                <img id="reviewCarImg" class="cv-review-thumb" src="" alt="" />
+                <div>
+                  <div id="reviewCarBrand" class="cv-review-car-brand"></div>
+                  <h3 id="reviewCarName" class="cv-review-car-name"></h3>
+                  <p id="reviewCarMeta" class="cv-review-car-meta"></p>
+                </div>
+              </div>
+
+              <dl class="cv-summary-dl">
+                <div class="cv-summary-cell">
+                  <dt>Client Name</dt>
+                  <dd id="reviewCustomerName"></dd>
+                </div>
+                <div class="cv-summary-cell">
+                  <dt>Phone Number</dt>
+                  <dd id="reviewCustomerPhone"></dd>
+                </div>
+                <div class="cv-summary-cell">
+                  <dt>Email Address</dt>
+                  <dd id="reviewCustomerEmail"></dd>
+                </div>
+                <div class="cv-summary-cell">
+                  <dt>Appointment Schedule</dt>
+                  <dd id="reviewSchedule"></dd>
+                </div>
+                <div id="reviewNotesCell" class="cv-summary-cell is-full is-hidden">
+                  <dt>Concierge Preferences</dt>
+                  <dd id="reviewNotes"></dd>
+                </div>
+              </dl>
+
+              <div class="cv-form-actions">
+                <button type="button" id="confirmBookingBtn" class="cv-btn-primary-lg">
+                  Confirm Test Drive
+                </button>
+                <button type="button" id="editBookingBtn" class="cv-btn-outline">
+                  Edit Details
+                </button>
+              </div>
+            </div>
+
+            <!-- Stage 3: Booking Confirmation -->
+            <div id="bookingConfirmStage" class="cv-stage-view is-hidden" aria-live="polite">
+              <div class="cv-confirm-hero">
+                <span class="cv-confirm-badge">Reservation Confirmed</span>
+                <h2 id="bookingConfirmHeading" class="cv-confirm-title" tabindex="-1">
+                  Your Test Drive Is Scheduled
+                </h2>
+                <p id="confirmSummaryText" class="cv-confirm-copy"></p>
+              </div>
+
+              <div class="cv-ref-strip">
+                <span class="cv-ref-label">Booking Reference</span>
+                <span id="confirmRefCode" class="cv-ref-code"></span>
+              </div>
+
+              <dl class="cv-summary-dl">
+                <div class="cv-summary-cell">
+                  <dt>Vehicle</dt>
+                  <dd id="confirmVehicle"></dd>
+                </div>
+                <div class="cv-summary-cell">
+                  <dt>Date &amp; Time</dt>
+                  <dd id="confirmSchedule"></dd>
+                </div>
+                <div class="cv-summary-cell">
+                  <dt>Client</dt>
+                  <dd id="confirmClient"></dd>
+                </div>
+                <div class="cv-summary-cell">
+                  <dt>Contact</dt>
+                  <dd id="confirmContact"></dd>
+                </div>
+              </dl>
+
+              <div class="cv-form-actions">
+                <button type="button" id="newBookingBtn" class="cv-btn-primary-lg">
+                  Book Another Test Drive
+                </button>
+                <a id="confirmFinanceLink" class="cv-btn-outline" href="finance.html">
+                  Calculate Finance
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Selected Vehicle Preview & Showroom Standards -->
+          <aside class="cv-preview-panel" aria-labelledby="previewHeading">
+            <div class="cv-panel-header mb-0">
+              <div>
+                <h2 id="previewHeading" class="cv-panel-title">Selected Vehicle</h2>
+                <p class="cv-panel-subtitle">Live showroom preview &amp; arrival briefing</p>
+              </div>
+            </div>
+
+            <div id="previewEmptyState" class="cv-preview-empty">
+              <h3 class="cv-preview-empty-title">No Vehicle Selected</h3>
+              <p class="cv-preview-empty-copy">
+                Choose a model from the dropdown to inspect its specifications, pricing, and availability.
+              </p>
+            </div>
+
+            <div id="previewCarCard" class="cv-preview-card is-hidden">
+              <div class="cv-preview-media">
+                <img id="previewCarImg" src="" alt="" />
+                <span id="previewCarStatus" class="cv-status-badge"></span>
+              </div>
+              <div id="previewCarBrand" class="cv-preview-brand"></div>
+              <h3 id="previewCarName" class="cv-preview-name"></h3>
+              <p id="previewCarPrice" class="cv-preview-price"></p>
+              <p id="previewCarSpecs" class="cv-preview-specs"></p>
+              <div id="previewArrivalNote" class="cv-arrival-note"></div>
+              <div class="cv-preview-links">
+                <a id="previewFinanceLink" class="cv-btn-outline" href="finance.html">Estimate Finance</a>
+                <a id="previewCompareLink" class="cv-btn-outline" href="compare.html">Compare Specs</a>
+              </div>
+            </div>
+
+            <div class="cv-concierge-box">
+              <h3 class="cv-concierge-heading">Showroom Protocol</h3>
+              <ul class="cv-concierge-list">
+                <li>
+                  <span class="cv-concierge-dot" aria-hidden="true">&bull;</span>
+                  <span>Please bring a valid driver's license and national ID / passport on arrival.</span>
+                </li>
+                <li>
+                  <span class="cv-concierge-dot" aria-hidden="true">&bull;</span>
+                  <span>A dedicated CarVault specialist accompanies every 60-minute private session.</span>
+                </li>
+                <li>
+                  <span class="cv-concierge-dot" aria-hidden="true">&bull;</span>
+                  <span>Bookings are persisted locally in your browser to prevent duplicate slot conflicts.</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Saved Test Drive Bookings -->
+        <section class="cv-bookings-panel" aria-labelledby="savedBookingsHeading">
+          <div class="cv-panel-header">
+            <div>
+              <h2 id="savedBookingsHeading" class="cv-panel-title">Your Scheduled Test Drives</h2>
+              <p class="cv-panel-subtitle">
+                Confirmed bookings saved in localStorage on this device. Duplicate vehicle/slot or same-day bookings are blocked automatically.
+              </p>
+            </div>
+            <div class="cv-bookings-header-actions">
+              <span id="savedBookingsCount" class="cv-bookings-count">0 Bookings</span>
+              <button type="button" id="clearAllBookingsBtn" class="cv-btn-danger-ghost" hidden>
+                Clear All
+              </button>
+            </div>
+          </div>
+
+          <div id="savedBookingsContainer" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="cv-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="cv-brand-logo" href="index.html">
+            CarVault <span class="cv-brand-star" aria-hidden="true">&#9733;</span>
+          </a>
+          <p class="cv-footer-desc">
+            A curated luxury automotive showcase presenting bespoke performance coupes, electric grand tourers, and flagship SUVs.
+          </p>
+          <p class="cv-footer-tagline">Precision. Heritage. Motion.</p>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h3 class="cv-footer-heading">Showroom</h3>
+          <ul class="cv-footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="porsche.html?brand=porsche">Explore Brands</a></li>
+            <li><a href="arrivals.html">New Arrivals</a></li>
+            <li><a href="matcher.html">Car Matcher</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h3 class="cv-footer-heading">Client Services</h3>
+          <ul class="cv-footer-links">
+            <li><a href="compare.html">Compare Cars</a></li>
+            <li><a href="finance.html">Finance Calculator</a></li>
+            <li><a href="test-drive.html">Book a Test Drive</a></li>
+            <li><a href="saved.html">Saved Garage</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv-footer-bottom">
+        <span>&copy; 2026 CarVault Luxury Showroom. All rights reserved.</span>
+        <span class="cv-footer-craft">Crafted for automotive enthusiasts</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Shared CarVault Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/shared.js"></script>
+
+  <!-- Page 6: Book a Test Drive Script -->
+  <script src="../js/test-drive.js"></script>
+</body>
+</html>
