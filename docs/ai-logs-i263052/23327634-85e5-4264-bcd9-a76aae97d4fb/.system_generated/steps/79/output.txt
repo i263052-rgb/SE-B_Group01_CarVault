@@ -1,0 +1,10 @@
+Created At: 2026-11-27T13:45:04+05:00
+Completed At: 2026-11-27T13:45:23+05:00
+Command exited with code 1.
+
+Command output:
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+    assert 'jquery' not in text.lower() and 'react' not in text.lower(), f'Prohibited lib in {p}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Prohibited lib in pages/brands.html

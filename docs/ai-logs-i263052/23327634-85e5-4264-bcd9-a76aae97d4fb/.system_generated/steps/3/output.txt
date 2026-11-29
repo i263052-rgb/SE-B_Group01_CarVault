@@ -1,0 +1,16 @@
+Created At: 2026-11-27T13:18:21+05:00
+Completed At: 2026-11-27T13:18:25+05:00
+Command exited with code 1.
+
+Command output:
+At line:1 char:219
++ ... ]::OutputEncoding = $OutputEncoding } catch {}; git status && git bra ...
++                                                                ~~
+The token '&&' is not a valid statement separator in this version.
+At line:1 char:236
++ ...  = $OutputEncoding } catch {}; git status && git branch -a && git log ...
++                                                                ~~
+The token '&&' is not a valid statement separator in this version.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+ 

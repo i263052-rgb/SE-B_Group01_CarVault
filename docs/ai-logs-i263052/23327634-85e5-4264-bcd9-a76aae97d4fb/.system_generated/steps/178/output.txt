@@ -1,0 +1,13 @@
+Created At: 2026-11-27T14:00:43+05:00
+Completed At: 2026-11-27T14:01:03+05:00
+Command exited with code 1.
+
+Command output:
+Traceback (most recent call last):
+  File "C:\Users\hp\.gemini\antigravity\brain\23327634-85e5-4264-bcd9-a76aae97d4fb\scratch\test_interactive_e2e.py", line 336, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\hp\.gemini\antigravity\brain\23327634-85e5-4264-bcd9-a76aae97d4fb\scratch\test_interactive_e2e.py", line 169, in main
+    assert targets, "Could not connect to Chrome CDP"
+           ^^^^^^^
+AssertionError: Could not connect to Chrome CDP

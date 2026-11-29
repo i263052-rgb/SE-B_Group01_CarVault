@@ -1,0 +1,12 @@
+Created At: 2026-11-27T13:46:31+05:00
+Completed At: 2026-11-27T13:46:35+05:00
+Command exited with code 1.
+
+Command output:
+At line:19 char:35
++     hrefs = re.findall(r'href=\"([^\"]+)\"[^>]*data-brand-id=\"([^\"] ...
++                                   ~
+Missing type name after '['.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingTypename
+ 
