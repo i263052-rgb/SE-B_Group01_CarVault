@@ -66,3 +66,5 @@ All three pages (`about.html`, `contact.html`, and `faq.html`) were aligned to s
 - `style.css`
 - `images/1.jpg`, `images/2.jpg`, `images/3.jpg`, `images/4.jpg`
 - `SESSION_LOG.md`
+
+- Verified responsive layout and black/gold luxury styling across About, Contact, and FAQ pages.
