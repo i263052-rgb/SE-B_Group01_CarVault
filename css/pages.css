@@ -1,12 +1,13 @@
 /* ==========================================================================
    CAR VAULT — Page-Specific Styles (css/pages.css)
    Covers: Home Page, Explore Cars Page, and Car Details Page
-   Matches the Dark Obsidian & Warm Gold luxury showroom theme.
+   Matches the Midnight Navy (#0b1018) & Champagne Gold (#d7ae65) theme.
    ========================================================================== */
 
 /* ---------- 1. HOME PAGE ---------- */
 .home-hero {
   padding: 44px 0 36px;
+  background: radial-gradient(ellipse at 85% 10%, #253342 0%, #0b1018 55%);
   border-bottom: 1px solid var(--border-grey);
 }
 
@@ -35,7 +36,7 @@
   overflow: hidden;
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-md);
-  background-color: #0e0e0e;
+  background-color: #080d13;
 }
 
 .hero-banner-img {
@@ -148,7 +149,8 @@
   border-radius: var(--radius-sm);
   padding: 20px 12px;
   text-align: center;
-  font-weight: 700;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
   font-size: 0.96rem;
   letter-spacing: 0.02em;
   color: var(--pure-white);
@@ -181,6 +183,7 @@
 /* ---------- 2. EXPLORE CARS PAGE ---------- */
 .explore-header {
   padding: 40px 0 24px;
+  background: radial-gradient(ellipse at 85% 10%, #253342 0%, #0b1018 55%);
   border-bottom: 1px solid var(--border-grey);
   margin-bottom: 28px;
 }
@@ -395,7 +398,7 @@
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-grey);
-  background-color: #101010;
+  background-color: #1e2731;
   height: 360px;
 }
 
@@ -418,7 +421,7 @@
   overflow: hidden;
   padding: 0;
   height: 82px;
-  background-color: #101010;
+  background-color: #1e2731;
   cursor: pointer;
   transition: border-color 0.2s ease;
 }
@@ -446,7 +449,7 @@
   display: inline-block;
   background-color: var(--gold-soft);
   color: var(--gold);
-  border: 1px solid rgba(194, 158, 73, 0.45);
+  border: 1px solid rgba(215, 174, 101, 0.45);
   border-radius: var(--radius-pill);
   padding: 4px 12px;
   font-size: 0.78rem;
