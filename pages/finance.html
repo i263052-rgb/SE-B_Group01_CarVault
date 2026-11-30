@@ -598,51 +598,99 @@
         height: 150px;
       }
     }
+
+    /* Scoped 4-Column Footer Layout */
+    .cv-footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .cv-footer .cv-footer-tagline {
+      color: var(--cv-accent);
+    }
+
+    .cv-footer .cv-footer-heading {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cv-text-primary);
+      margin-bottom: 1.15rem;
+    }
+
+    @media (max-width: 991.98px) {
+      .cv-footer-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+      }
+
+      .cv-footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .cv-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+
+      .cv-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
   </style>
 </head>
 <body class="cv-body">
   <a class="cv-skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Top Announcement Bar -->
+    <!-- Top Announcement Tagline -->
   <div class="cv-topbar">
-    Private Luxury Showroom &middot; Curated Bespoke Inventory &middot; Nationwide Concierge Delivery
+    THE ART OF AUTOMOTIVE EXCELLENCE &middot; ISLAMABAD, PAKISTAN
   </div>
 
-  <!-- Shared Header & Navigation -->
+  <!-- Shared Navigation Header -->
   <header class="cv-header">
-    <nav class="navbar navbar-expand-xl cv-navbar" aria-label="Primary navigation">
-      <div class="container">
-        <a class="cv-brand-logo" href="index.html">
-          CarVault <span class="cv-brand-star" aria-hidden="true">&#9733;</span>
+    <nav class="navbar navbar-expand-xl cv-navbar" aria-label="Primary Navigation">
+      <div class="container-fluid px-3 px-lg-4">
+        <a class="cv-brand-logo" href="../index.html" aria-label="CarVault Home">
+          <span>CAR</span><span class="cv-brand-star" aria-hidden="true">&#10022;</span><span>VAULT</span>
         </a>
 
-        <button
-          class="navbar-toggler cv-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#cvPrimaryNav"
-          aria-controls="cvPrimaryNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
+        <button class="navbar-toggler cv-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#cvPrimaryNav" aria-controls="cvPrimaryNav" aria-expanded="false"
+          aria-label="Toggle navigation menu">
+          <span aria-hidden="true">&#9776;</span>
         </button>
 
         <div class="collapse navbar-collapse cv-nav-collapse" id="cvPrimaryNav">
-          <ul class="cv-nav-list ms-xl-auto me-xl-3">
-            <li><a class="cv-nav-link" href="index.html">Home</a></li>
-            <li><a class="cv-nav-link" href="porsche.html?brand=porsche">Brands</a></li>
-            <li><a class="cv-nav-link" href="arrivals.html">New Arrivals</a></li>
-            <li><a class="cv-nav-link" href="matcher.html">Car Matcher</a></li>
-            <li><a class="cv-nav-link" href="compare.html">Compare</a></li>
-            <li><a class="cv-nav-link is-active" href="finance.html" aria-current="page">Finance</a></li>
+          <ul class="cv-nav-list ms-xl-4 me-xl-auto">
+            <li><a class="cv-nav-link" href="../index.html">HOME</a></li>
+            <li><a class="cv-nav-link" href="explore-cars.html">EXPLORE CARS</a></li>
+            <li><a class="cv-nav-link" href="brands.html">BRANDS</a></li>
+            <li><a class="cv-nav-link" href="new-arrivals.html">NEW ARRIVALS</a></li>
+            <li><a class="cv-nav-link" href="offers.html">OFFERS</a></li>
+            <li><a class="cv-nav-link" href="about.html">ABOUT</a></li>
+            <li><a class="cv-nav-link" href="contact.html">CONTACT</a></li>
+            <li><a class="cv-nav-link" href="compare.html">COMPARE</a></li>
+            <li><a class="cv-nav-link" href="reviews.html">REVIEWS</a></li>
+            <li><a class="cv-nav-link" href="finance.html">FINANCE</a></li
+            <li><a class="cv-nav-link" href="test-drive.html">TEST DRIVE</a></li>
             <li>
-              <a class="cv-nav-link" href="saved.html">
-                Saved <span class="cv-saved-count is-empty" data-saved-count>0</span>
+              <a class="cv-nav-link" href="saved-cars.html">
+                SAVED CARS <span aria-hidden="true">&#9825;</span>
+                <span class="cv-saved-count is-empty" data-saved-count>0</span>
               </a>
             </li>
+            <li><a class="cv-nav-link" href="admin.html">ADMIN</a></li>
           </ul>
-          <a class="cv-cta-btn" href="test-drive.html">Book a Test Drive</a>
+
+          <a class="cv-cta-btn ms-xl-3" href="test-drive.html">
+            BOOK A TEST DRIVE <span aria-hidden="true">&#8599;</span>
+          </a>
         </div>
       </div>
     </nav>
@@ -960,44 +1008,54 @@
     </section>
   </main>
 
-  <!-- Shared Footer -->
+    <!-- Shared Footer -->
   <footer class="cv-footer">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-5">
-          <a class="cv-brand-logo" href="index.html">
-            CarVault <span class="cv-brand-star" aria-hidden="true">&#9733;</span>
+      <div class="row g-4 g-lg-5">
+        <div class="col-12 col-lg-5">
+          <a class="cv-brand-logo" href="../index.html" aria-label="CarVault Home">
+            <span>CAR</span><span class="cv-brand-star" aria-hidden="true">&#10022;</span><span>VAULT</span>
           </a>
           <p class="cv-footer-desc">
-            A curated luxury automotive showcase presenting bespoke performance coupes, electric grand tourers, and flagship SUVs.
+            An elevated way to discover, compare and experience the world's most extraordinary automobiles.
           </p>
-          <p class="cv-footer-tagline">Precision. Heritage. Motion.</p>
+          <p class="cv-footer-tagline">DRIVE THE EXTRAORDINARY.</p>
         </div>
 
-        <div class="col-6 col-lg-3">
-          <h3 class="cv-footer-heading">Showroom</h3>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="cv-footer-heading">Discover</h3>
           <ul class="cv-footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="porsche.html?brand=porsche">Explore Brands</a></li>
-            <li><a href="arrivals.html">New Arrivals</a></li>
-            <li><a href="matcher.html">Car Matcher</a></li>
+            <li><a href="explore-cars.html">Our Collection</a></li>
+            <li><a href="brands.html">Our Brands</a></li>
+            <li><a href="new-arrivals.html">New Arrivals</a></li>
+            <li><a href="offers.html">Special Offers</a></li>
           </ul>
         </div>
 
-        <div class="col-6 col-lg-4">
-          <h3 class="cv-footer-heading">Client Services</h3>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="cv-footer-heading">Services</h3>
           <ul class="cv-footer-links">
             <li><a href="compare.html">Compare Cars</a></li>
-            <li><a href="finance.html">Finance Calculator</a></li>
-            <li><a href="test-drive.html">Book a Test Drive</a></li>
-            <li><a href="saved.html">Saved Garage</a></li>
+            <li><a href="finance.html">Finance</a></li>
+            <li><a href="test-drive.html">Test Drive</a></li>
+            <li><a href="saved-cars.html">Wishlist</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h3 class="cv-footer-heading">Company</h3>
+          <ul class="cv-footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="faq.html">Help &amp; FAQ</a></li>
+            <li><a href="admin.html">Admin Portal</a></li>
           </ul>
         </div>
       </div>
 
       <div class="cv-footer-bottom">
-        <span>&copy; 2026 CarVault Luxury Showroom. All rights reserved.</span>
-        <span class="cv-footer-craft">Crafted for automotive enthusiasts</span>
+        <span>&copy; 2026 CARVAULT. A luxury showroom concept website. Vehicle prices and availability are illustrative.</span>
+        <span class="cv-footer-craft">CRAFTED FOR THE EXTRAORDINARY</span>
       </div>
     </div>
   </footer>
