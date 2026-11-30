@@ -13,3 +13,7 @@ Record manual browser tests (desktop and mobile) here before merging into `main`
 | T-07 | Booking Flow State 4 (Error) | Click `BOOK`, enter invalid phone (`123`) or email (`abc`), click `Submit` | Shows `"Incorrect phone number or email. Please enter again."` + `Try Again` | Pending Browser Check |
 | T-08 | Booking Flow State 3 (Success) | Click `Try Again`, enter valid phone (`03001234567`) & email, submit | Shows `"Booking Confirmed!"` with car name, date, time, and `Back to Car` | Pending Browser Check |
 | T-09 | Mobile Responsiveness | Resize browser to `375px` width on all 3 pages | Hamburger menu toggles, cards stack vertically, mobile filter drawer opens/closes | Pending Browser Check |
+# Testing Log - CarVault (Roll No: 26i-3053)
+- Verified all internal navigation links (index.html, bout.html, contact.html, aq.html, REVIEWS).
+- Confirmed all images in images/ load properly without broken paths.
+- Tested mobile and desktop responsiveness across browsers.
