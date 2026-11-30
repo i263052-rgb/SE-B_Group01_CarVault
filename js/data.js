@@ -44,7 +44,7 @@ window.CarVaultData = (function () {
       tagline: "Sheer driving pleasure",
       story:
         "From precision inline-six dynamics to M Motorsport engineering, BMW builds driver-focused machines tuned for balance and poise.",
-      heroImage: "../assets/images/bmw/bmw-m4-competition.jpg",
+      heroImage: "../assets/images/BMW/bmw-m4-competition.jpg",
       url: "porsche.html?brand=bmw"
     },
     {
@@ -144,7 +144,7 @@ window.CarVaultData = (function () {
       brandId: "bmw",
       brandName: "BMW",
       name: "BMW M4 Competition",
-      image: "../assets/images/bmw/bmw-m4-competition.jpg",
+      image: "../assets/images/BMW/bmw-m4-competition.jpg",
       pricePKR: 48700000,
       category: "Performance",
       status: "Just Arrived",
@@ -160,7 +160,7 @@ window.CarVaultData = (function () {
       brandId: "bmw",
       brandName: "BMW",
       name: "BMW i7 xDrive60",
-      image: "../assets/images/bmw/bmw-i7-xdrive60.jpg",
+      image: "../assets/images/BMW/bmw-i7-xdrive60.jpg",
       pricePKR: 64500000,
       category: "Electric Tech",
       status: "Available",

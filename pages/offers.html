@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exclusive Offers &amp; Promo Codes | CarVault</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Base styles first, then page theme override -->
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/offers-theme.css" />
+  </head>
+
+  <body>
+
+    <!-- ══════════════════════════════════════════════════
+         TOPBAR
+    ══════════════════════════════════════════════════ -->
+    <div class="topbar" role="banner">
+      THE ART OF AUTOMOTIVE EXCELLENCE &nbsp;·&nbsp; ISLAMABAD, PAKISTAN
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         HEADER
+    ══════════════════════════════════════════════════ -->
+    <header class="header" role="banner">
+      <div class="nav wrap">
+
+        <!-- Logo -->
+        <a class="ov-logo" href="../index.html" aria-label="CarVault – Home">
+          CAR <span class="ov-star">✦</span> VAULT
+        </a>
+
+        <!-- Primary Nav (13 links) -->
+         <nav class="navlinks" id="navLinks" aria-label="Primary navigation">
+          <a href="../index.html">Home</a>
+          <a href="explore-cars.html">Explore Cars</a>
+          <a href="brands.html">Brands</a>
+          <a href="new-arrivals.html">New Arrivals</a>
+          <a href="offers.html" class="active" aria-current="page">Offers</a>
+          <a href="reviews.html">Reviews</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="compare-cars.html">Compare</a>
+          <a href="finance-calculator.html">Finance</a>
+          <a href="test-drive.html">Test Drive</a>
+          <a href="saved-cars.html">Saved Cars</a>
+          <a href="admin.html">&#9825; Admin</a>
+        </nav>
+        
+
+        <!-- CTA + mobile toggle -->
+        <div class="nav-actions" style="display:flex;align-items:center;gap:12px;">
+          <a href="test-drive.html" class="ov-cta-btn">
+            BOOK A TEST DRIVE &rarr;
+          </a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-expanded="false"
+            aria-controls="navLinks"
+            aria-label="Toggle navigation menu"
+          >
+            Menu
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ══════════════════════════════════════════════
+           HERO
+      ══════════════════════════════════════════════ -->
+      <section class="ov-hero" aria-label="Offers hero">
+        <div class="wrap">
+          <div class="ov-hero-eyebrow">CARVAULT / SEASONAL PRIVILEGES</div>
+          <h1>Exclusive Offers.</h1>
+          <p>
+            Unlock seasonal fleet privileges, transparent PKR pricing, and instant
+            promo code savings across our curated collection of executive sedans,
+            luxury SUVs, and performance coupes.
+          </p>
+          <div class="ov-hero-actions">
+            <a href="#special-offers" class="ov-hero-btn-primary">Browse Special Offers</a>
+            <a href="#offer-tools" class="ov-hero-btn-outline">Apply Promo Code</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════
+           SPECIAL VEHICLE OFFERS (Dark Charcoal #191a1d)
+      ══════════════════════════════════════════════ -->
+      <section id="special-offers" class="ov-section" aria-labelledby="special-offers-heading">
+        <div class="wrap">
+
+          <div class="ov-section-head">
+            <div>
+              <div class="ov-eyebrow">Featured Fleet Deals</div>
+              <h2 id="special-offers-heading" class="ov-heading">Special vehicle offers</h2>
+            </div>
+            <p>
+              Limited-time rates across our signature collection in Islamabad. Select
+              <em>View Details</em> on any vehicle to inspect full offer pricing,
+              inclusions, and terms.
+            </p>
+          </div>
+
+          <!-- Cards injected by offers.js -->
+          <div class="ov-grid" id="offers-grid" role="list"></div>
+
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════
+           INTERACTIVE TOOLS (Dark Obsidian #141517)
+      ══════════════════════════════════════════════ -->
+      <section id="offer-tools" class="ov-section-alt" aria-label="Promo code and discount calculator tools">
+        <div class="wrap">
+
+          <div class="ov-section-head">
+            <div>
+              <div class="ov-eyebrow">Interactive Savings Tools</div>
+              <h2 class="ov-heading">Promo codes &amp; rate calculator</h2>
+            </div>
+            <p>
+              Validate your CarVault promo code or calculate discounted PKR totals
+              in real time — savings are saved to your browser session.
+            </p>
+          </div>
+
+          <div class="ov-tools-grid">
+
+            <!-- ── Promo Code Box ──────────────────────── -->
+            <div class="ov-panel">
+              <h3>Discount Code</h3>
+              <p>
+                Enter an active CarVault promo code and press Apply to save it
+                to your browser session.
+              </p>
+
+              <form id="promo-code-form" novalidate>
+                <label for="promo-code-input" class="ov-label">Promo Code</label>
+                <div class="ov-input-row">
+                  <input
+                    type="text"
+                    id="promo-code-input"
+                    class="ov-input"
+                    placeholder="e.g. VAULT15"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button type="submit" class="ov-apply-btn">Apply</button>
+                </div>
+              </form>
+
+              <div id="promo-feedback" class="hidden" role="status" aria-live="polite"></div>
+
+              <div class="ov-active-codes">
+                Active codes:
+                <span class="ov-code-chip">VAULT15</span> &minus;15% &nbsp;&middot;&nbsp;
+                <span class="ov-code-chip">STUDENT10</span> &minus;10% &nbsp;&middot;&nbsp;
+                <span class="ov-code-chip">WEEKEND20</span> &minus;20%
+              </div>
+            </div>
+
+            <!-- ── Discount Calculator Box ────────────── -->
+            <div class="ov-panel">
+              <h3>Discount Calculator</h3>
+              <p>
+                Enter a vehicle price in PKR and discount percentage to calculate your final
+                total automatically — updates live as you type.
+              </p>
+
+              <div class="ov-calc-grid">
+                <div>
+                  <label for="calc-price" class="ov-label">Price (PKR)</label>
+                  <input
+                    type="number"
+                    id="calc-price"
+                    class="ov-input"
+                    placeholder="e.g. 22000000"
+                    value="22000000"
+                    min="0"
+                    step="100000"
+                  />
+                </div>
+                <div>
+                  <label for="calc-discount" class="ov-label">Discount (%)</label>
+                  <input
+                    type="number"
+                    id="calc-discount"
+                    class="ov-input"
+                    placeholder="e.g. 15"
+                    value="15"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                  />
+                </div>
+              </div>
+
+              <div id="calc-feedback" class="ov-calc-hint" aria-live="polite"></div>
+
+              <div class="ov-stat-box">
+                <div class="ov-stat-label">Total after discount</div>
+                <div id="calc-total" class="ov-stat-value">PKR 18,700,000</div>
+                <div id="calc-savings" class="ov-stat-savings">Savings: PKR 3,300,000</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ══════════════════════════════════════════════════
+         OFFER DETAILS MODAL
+    ══════════════════════════════════════════════════ -->
+    <div
+      id="offerDetailsModal"
+      class="ov-modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="offerModalTitle"
+    >
+      <div class="ov-modal-dialog">
+
+        <!-- Header -->
+        <div class="ov-modal-header">
+          <div>
+            <div id="offerModalCategory" class="ov-modal-category"></div>
+            <h3 id="offerModalTitle" class="ov-modal-title">Vehicle Offer</h3>
+          </div>
+          <button type="button" id="offerModalClose" class="ov-modal-close-btn" aria-label="Close modal">
+            ✕ Close
+          </button>
+        </div>
+
+        <!-- Studio White Car Image -->
+        <div class="ov-modal-img-container">
+          <img id="offerModalImage" src="" alt="" class="ov-modal-img modal-img" />
+        </div>
+
+        <!-- Badges row -->
+        <div class="ov-modal-badges">
+          <span id="offerModalBadge" class="ov-modal-badge"></span>
+          <span class="ov-modal-code-tag">
+            Code: <strong id="offerModalCode"></strong>
+          </span>
+        </div>
+
+        <!-- Summary -->
+        <p id="offerModalSummary" class="ov-modal-summary"></p>
+
+        <!-- Price row -->
+        <div class="ov-modal-price-row">
+          <div>
+            <div class="ov-stat-label">Discounted Price</div>
+            <div id="offerModalDiscountedPrice" class="ov-modal-price-sale"></div>
+          </div>
+          <div style="text-align:right;">
+            <div id="offerModalOriginalPrice" class="ov-modal-price-original"></div>
+            <div id="offerModalSavings" class="ov-modal-savings-tag"></div>
+          </div>
+        </div>
+
+        <!-- Specs -->
+        <p class="ov-modal-specs">
+          <strong>Specifications:</strong>
+          <span id="offerModalSpecs"></span>
+        </p>
+
+        <!-- Inclusions -->
+        <div class="ov-modal-inclusions-label">Included Benefits</div>
+        <ul id="offerModalInclusions" class="ov-modal-list"></ul>
+
+        <!-- Terms -->
+        <div class="ov-modal-terms">
+          <strong>Offer Terms &amp; Conditions</strong>
+          <span id="offerModalTerms"></span>
+        </div>
+
+        <!-- Actions -->
+        <div class="ov-modal-actions">
+          <button type="button" id="offerModalDismiss" class="ov-modal-dismiss">Close</button>
+          <a href="test-drive.html" class="ov-modal-reserve">Book a Test Drive &rarr;</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         FOOTER
+    ══════════════════════════════════════════════════ -->
+    <footer class="ov-footer" role="contentinfo">
+      <div class="wrap">
+        <div class="ov-footer-grid">
+
+          <!-- Brand column -->
+          <div>
+            <div class="ov-footer-logo">
+              CAR <span class="ov-star">✦</span> VAULT
+            </div>
+            <p class="ov-footer-blurb">
+              Curated luxury vehicles, transparent PKR pricing, and flexible fleet
+              privileges across every CarVault hub in Pakistan.
+            </p>
+          </div>
+
+          <!-- Explore column -->
+          <div class="ov-footer-col">
+            <div class="ov-footer-col-label">Explore</div>
+            <a href="../index.html">Home</a>
+            <a href="explore-cars.html">Explore Cars</a>
+            <a href="brands.html">Brands</a>
+            <a href="new-arrivals.html">New Arrivals</a>
+          </div>
+
+          <!-- Fleet column -->
+          <div class="ov-footer-col">
+            <div class="ov-footer-col-label">Services</div>
+            <a href="offers.html">Offers</a>
+            <a href="compare-cars.html">Compare</a>
+            <a href="finance-calculator.html">Finance</a>
+            <a href="test-drive.html">Test Drive</a>
+          </div>
+
+          <!-- Company column -->
+          <div class="ov-footer-col">
+            <div class="ov-footer-col-label">Company</div>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="saved-cars.html">Saved Cars</a>
+            <a href="admin.html">Admin</a>
+          </div>
+
+        </div>
+
+        <div class="ov-footer-bottom">
+          <span>&copy; 2026 CarVault. All rights reserved.</span>
+          <span>The Art of Automotive Excellence &middot; Islamabad, Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/offers.js"></script>
+  </body>
+</html>

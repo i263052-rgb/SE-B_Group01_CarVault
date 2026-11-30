@@ -1,0 +1,13 @@
+Created At: 2026-11-27T13:57:10+05:00
+Completed At: 2026-11-27T13:57:26+05:00
+Command exited with code 0.
+
+Command output:
+arrivals
+porsche
+arrivals\audi-rs-etron-gt.jpg
+arrivals\mercedes-amg-gt.jpg
+arrivals\porsche-911-gts.jpg
+arrivals\range-rover-autobiography.jpg
+porsche\porsche-911-hero.jpg
+porsche\porsche-911-rear.jpg

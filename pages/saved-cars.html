@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saved Cars (3) | CarVault</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheets: Base styles, Offers theme variables, then Saved Cars theme -->
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/offers-theme.css" />
+    <link rel="stylesheet" href="../css/saved-cars-theme.css" />
+  </head>
+
+  <body>
+
+    <!-- ══════════════════════════════════════════════════
+         TOPBAR (Verbatim from reviews.html & offers.html)
+    ══════════════════════════════════════════════════ -->
+    <div class="topbar" role="banner">
+      THE ART OF AUTOMOTIVE EXCELLENCE &nbsp;·&nbsp; ISLAMABAD, PAKISTAN
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         HEADER (Verbatim from reviews.html & offers.html)
+    ══════════════════════════════════════════════════ -->
+    <header class="header" role="banner">
+      <div class="nav wrap">
+
+        <!-- Logo -->
+        <a class="ov-logo" href="../index.html" aria-label="CarVault – Home">
+          CAR <span class="ov-star">✦</span> VAULT
+        </a>
+
+        <!-- Primary Nav (13 links) — SAVED CARS highlighted in gold with .active -->
+        <nav class="navlinks" id="navLinks" aria-label="Primary navigation">
+          <a href="../index.html">Home</a>
+          <a href="explore.html">Explore Cars</a>
+          <a href="brands.html">Brands</a>
+          <a href="new-arrivals.html">New Arrivals</a>
+          <a href="offers.html">Offers</a>
+          <a href="reviews.html">Reviews</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="compare.html">Compare</a>
+          <a href="finance.html">Finance</a>
+          <a href="test-drive.html">Test Drive</a>
+          <a href="saved-cars.html" class="active" aria-current="page">Saved Cars</a>
+          <a href="admin.html">&#9825; Admin</a>
+        </nav>
+
+        <!-- CTA + mobile toggle -->
+        <div class="nav-actions" style="display:flex;align-items:center;gap:12px;">
+          <a href="test-drive.html" class="ov-cta-btn">
+            BOOK A TEST DRIVE &rarr;
+          </a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-expanded="false"
+            aria-controls="navLinks"
+            aria-label="Toggle navigation menu"
+          >
+            Menu
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ══════════════════════════════════════════════
+           PAGE HERO / HEADER SECTION
+      ══════════════════════════════════════════════ -->
+      <section class="sc-hero" aria-label="Saved Cars Header">
+        <div class="wrap">
+          <div class="sc-eyebrow">CARVAULT / GARAGE SHORTLIST</div>
+          <div class="sc-heading-row">
+            <div>
+              <h1 class="sc-heading" id="saved-cars-heading">
+                Saved Cars (<span id="saved-cars-count" class="sc-heading-count">3</span>)
+              </h1>
+              <p class="sc-subtitle">
+                Review your curated personal collection, view detailed performance specifications,
+                or arrange an exclusive private viewing across our Islamabad and Lahore hubs.
+              </p>
+            </div>
+            <div class="sc-meta-chips">
+              <span class="sc-meta-chip">
+                <span>✦</span> 100% Transparent PKR Pricing
+              </span>
+              <span class="sc-meta-chip">
+                <span>★</span> VIP Showroom Viewing
+              </span>
+              <span class="sc-meta-chip">
+                <span>✓</span> Verified Pakistani Provenance
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════
+           SAVED CARS MAIN SECTION
+      ══════════════════════════════════════════════ -->
+      <section class="sc-main-section" aria-label="Saved vehicles grid">
+        <div class="wrap">
+
+          <!-- Dynamic Container: populates 3-column grid or dashed empty state -->
+          <div id="saved-cars-container" aria-live="polite">
+            <noscript>
+              <div class="sc-grid" id="saved-cars-grid" role="list">
+                <!-- Porsche 911 Carrera GTS -->
+                <article class="sc-card" id="card-porsche-911-gts" role="article">
+                  <div class="sc-card-image-box">
+                    <span class="sc-card-badge">Performance Coupe</span>
+                    <img
+                      src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1000&q=85"
+                      alt="Porsche 911 Carrera GTS in Agate Grey Metallic with aerodynamic pack"
+                      class="sc-card-image"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="sc-card-body">
+                    <h2 class="sc-card-name">Porsche 911 Carrera GTS</h2>
+                    <div class="sc-card-specs-row">
+                      <span class="sc-spec-pill">3.0L Twin-Turbocharged Boxer 6</span>
+                      <span class="sc-spec-dot">·</span>
+                      <span class="sc-spec-pill">1,200 km</span>
+                    </div>
+                    <div class="sc-card-price-row">
+                      <div class="sc-card-price-label">Transparent Price</div>
+                      <div class="sc-card-price">PKR 78,500,000</div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- BMW M5 Competition -->
+                <article class="sc-card" id="card-bmw-m5-comp" role="article">
+                  <div class="sc-card-image-box">
+                    <span class="sc-card-badge">High-Performance Executive</span>
+                    <img
+                      src="https://images.unsplash.com/photo-1652890058094-a3fe8ead30fa?auto=format&fit=crop&w=1000&q=85"
+                      alt="BMW M5 Competition executive sports sedan in Donington Silver Metallic"
+                      class="sc-card-image"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="sc-card-body">
+                    <h2 class="sc-card-name">BMW M5 Competition</h2>
+                    <div class="sc-card-specs-row">
+                      <span class="sc-spec-pill">4.4L TwinPower Turbocharged V8</span>
+                      <span class="sc-spec-dot">·</span>
+                      <span class="sc-spec-pill">2,800 km</span>
+                    </div>
+                    <div class="sc-card-price-row">
+                      <div class="sc-card-price-label">Transparent Price</div>
+                      <div class="sc-card-price">PKR 54,000,000</div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Audi e-tron GT Quattro -->
+                <article class="sc-card" id="card-audi-etron-gt" role="article">
+                  <div class="sc-card-image-box">
+                    <span class="sc-card-badge">Grand Tourer EV</span>
+                    <img
+                      src="https://images.unsplash.com/photo-1655126275641-21e114342284?auto=format&fit=crop&w=1000&q=85"
+                      alt="Audi e-tron GT Quattro electric grand tourer in Kemora Gray"
+                      class="sc-card-image"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="sc-card-body">
+                    <h2 class="sc-card-name">Audi e-tron GT Quattro</h2>
+                    <div class="sc-card-specs-row">
+                      <span class="sc-spec-pill">Dual Synchronous Electric Motors</span>
+                      <span class="sc-spec-dot">·</span>
+                      <span class="sc-spec-pill">650 km</span>
+                    </div>
+                    <div class="sc-card-price-row">
+                      <div class="sc-card-price-label">Transparent Price</div>
+                      <div class="sc-card-price">PKR 46,200,000</div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </noscript>
+            <!-- Rendered dynamically by js/saved-cars.js -->
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ══════════════════════════════════════════════════
+         VEHICLE SPECIFICATION MODAL (PKR Pricing Only)
+    ══════════════════════════════════════════════════ -->
+    <div
+      id="detailsModal"
+      class="sc-modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalCarTitle"
+    >
+      <div class="sc-modal-dialog">
+
+        <!-- Modal Header -->
+        <div class="sc-modal-header">
+          <div>
+            <div id="modalCarCategory" class="sc-modal-tag"></div>
+            <h2 id="modalCarTitle" class="sc-modal-title">Vehicle Details</h2>
+          </div>
+          <button
+            type="button"
+            id="modalCloseBtn"
+            class="sc-modal-close-btn"
+            aria-label="Close vehicle specifications modal"
+          >
+            ✕ Close
+          </button>
+        </div>
+
+        <!-- Vehicle Image -->
+        <div class="sc-modal-img-container">
+          <img id="modalCarImg" src="" alt="" class="sc-modal-img" />
+        </div>
+
+        <!-- Modal Body -->
+        <div class="sc-modal-body">
+
+          <!-- Price strictly in PKR -->
+          <div class="sc-modal-price-box">
+            <div>
+              <div class="sc-modal-price-label">Vehicle Valuation</div>
+              <div id="modalCarPrice" class="sc-modal-price-val"></div>
+            </div>
+            <div class="sc-meta-chip">
+              <span>✦</span> Verified Pakistani Registration
+            </div>
+          </div>
+
+          <!-- Specifications Grid -->
+          <div class="sc-specs-grid">
+            <div class="sc-spec-item">
+              <div class="sc-spec-k">Engine &amp; Output</div>
+              <div id="modalCarEngine" class="sc-spec-v"></div>
+            </div>
+            <div class="sc-spec-item">
+              <div class="sc-spec-k">Transmission</div>
+              <div id="modalCarTransmission" class="sc-spec-v"></div>
+            </div>
+            <div class="sc-spec-item">
+              <div class="sc-spec-k">Mileage / Condition</div>
+              <div id="modalCarMileage" class="sc-spec-v"></div>
+            </div>
+            <div class="sc-spec-item">
+              <div class="sc-spec-k">Showroom Hub</div>
+              <div id="modalCarShowroom" class="sc-spec-v"></div>
+            </div>
+            <div class="sc-spec-item">
+              <div class="sc-spec-k">Acceleration</div>
+              <div id="modalCarAccel" class="sc-spec-v"></div>
+            </div>
+            <div class="sc-spec-item">
+              <div class="sc-spec-k">Top Speed</div>
+              <div id="modalCarTopSpeed" class="sc-spec-v"></div>
+            </div>
+          </div>
+
+          <!-- Vehicle Overview -->
+          <div class="sc-spec-k" style="margin-bottom: 8px;">Vehicle Overview</div>
+          <p id="modalCarOverview" class="sc-modal-overview"></p>
+
+          <!-- Modal Actions -->
+          <div class="sc-modal-actions">
+            <button type="button" id="modalDismissBtn" class="sc-modal-dismiss">
+              Close
+            </button>
+            <a href="test-drive.html" class="sc-modal-cta">
+              Book a Test Drive &rarr;
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         FOOTER (Verbatim from reviews.html & offers.html)
+    ══════════════════════════════════════════════════ -->
+    <footer class="ov-footer" role="contentinfo">
+      <div class="wrap">
+        <div class="ov-footer-grid">
+
+          <!-- Brand column -->
+          <div>
+            <div class="ov-footer-logo">
+              CAR <span class="ov-star">✦</span> VAULT
+            </div>
+            <p class="ov-footer-blurb">
+              Curated luxury vehicles, transparent PKR pricing, and flexible fleet
+              privileges across every CarVault hub in Pakistan.
+            </p>
+          </div>
+
+          <!-- Explore column -->
+          <div class="ov-footer-col">
+            <div class="ov-footer-col-label">Explore</div>
+            <a href="../index.html">Home</a>
+            <a href="explore.html">Explore Cars</a>
+            <a href="brands.html">Brands</a>
+            <a href="new-arrivals.html">New Arrivals</a>
+          </div>
+
+          <!-- Fleet column -->
+          <div class="ov-footer-col">
+            <div class="ov-footer-col-label">Services</div>
+            <a href="offers.html">Offers</a>
+            <a href="compare.html">Compare</a>
+            <a href="finance.html">Finance</a>
+            <a href="test-drive.html">Test Drive</a>
+          </div>
+
+          <!-- Company column -->
+          <div class="ov-footer-col">
+            <div class="ov-footer-col-label">Company</div>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="saved-cars.html">Saved Cars</a>
+            <a href="admin.html">Admin</a>
+          </div>
+
+        </div>
+
+        <div class="ov-footer-bottom">
+          <span>&copy; 2026 CarVault. All rights reserved.</span>
+          <span>The Art of Automotive Excellence &middot; Islamabad, Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Saved Cars Functionality Script -->
+    <script src="../js/saved-cars.js"></script>
+  </body>
+</html>
